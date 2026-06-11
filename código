@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agro Sustentável do Futuro</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(to bottom, #e8f5e9, #c8e6c9);
+    color:#1b5e20;
+}
+
+header{
+    background:#2e7d32;
+    color:white;
+    text-align:center;
+    padding:30px;
+    position:relative;
+}
+
+header h1{
+    font-size:2.5rem;
+}
+
+header p{
+    margin-top:10px;
+}
+
+.cow-btn{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:55px;
+    cursor:pointer;
+    transition: transform 0.3s;
+}
+
+.cow-btn:hover{
+    transform: scale(1.15);
+}
+
+.container{
+    display: flex;
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+    gap:20px;
+}
+
+/* Coluna principal */
+.main-content{
+    flex: 2;
+}
+
+/* Coluna da calculadora */
+.sidebar{
+    flex: 1;
+    position:sticky;
+    top:100px;
+    height:fit-content;
+}
+
+/* Cards de informação */
+.card{
+    background:white;
+    padding:25px;
+    margin-bottom:25px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.card h2{
+    color:#2e7d32;
+    margin-bottom:10px;
+}
+
+.highlight{
+    color:#388e3c;
+    font-weight:bold;
+}
+
+/* Calculadora */
+.calculadora{
+    background:#a5d6a7;
+    padding:25px;
+    border-radius:15px;
+}
+
+.calculadora input, .calculadora select{
+    padding:10px;
+    margin:5px 0 15px 0;
+    width:100%;
+    border-radius:8px;
+    border:1px solid #2e7d32;
+}
+
+.calculadora button{
+    background:#2e7d32;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    width:100%;
+}
+
+.calculadora button:hover{
+    background:#1b5e20;
+}
+
+.resultado{
+    margin-top:15px;
+    font-weight:bold;
+    font-size:1.2rem;
+    color:#1b5e20;
+}
+
+footer{
+    background:#1b5e20;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* Responsivo */
+@media(max-width:900px){
+    .container{
+        flex-direction: column;
+    }
+
+    .sidebar{
+        position:static;
+        top:auto;
+        margin-top:20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="cow-btn" onclick="tocarMugido()" title="Clique para ouvir a vaca">
+        🐄
+    </div>
+
+    <h1>🌱 Agro Sustentável do Futuro</h1>
+    <p>Tecnologia, preservação ambiental e produção eficiente.</p>
+</header>
+
+<div class="container">
+    <!-- Coluna principal -->
+    <div class="main-content">
+
+        <div class="card">
+            <h2>Agricultura de Precisão</h2>
+            <p>
+                O uso de drones, sensores e inteligência artificial permite aplicar água,
+                fertilizantes e defensivos apenas onde necessário, reduzindo desperdícios
+                e impactos ambientais.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Integração Lavoura-Pecuária-Floresta (ILPF)</h2>
+            <p>
+                A integração entre agricultura, pecuária e árvores melhora a qualidade do solo,
+                aumenta a produtividade e contribui para o sequestro de carbono da atmosfera.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Energias Renováveis no Campo</h2>
+            <p>
+                Fazendas modernas utilizam energia solar e biogás produzido a partir de resíduos
+                orgânicos, reduzindo custos e emissões de gases de efeito estufa.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Bem-Estar Animal</h2>
+            <p>
+                Sistemas de monitoramento ajudam produtores a acompanhar a saúde dos animais,
+                melhorando sua qualidade de vida e aumentando a eficiência produtiva.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Redução de Emissões</h2>
+            <p>
+                Pesquisas desenvolvem técnicas para reduzir as emissões de metano do gado,
+                incluindo melhorias na alimentação e manejo sustentável dos rebanhos.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>O Futuro</h2>
+            <p>
+                O futuro do agro sustentável depende da combinação entre
+                <span class="highlight">tecnologia, preservação ambiental, eficiência produtiva
+                e responsabilidade social</span>.
+                A meta é produzir mais alimentos utilizando menos recursos naturais.
+            </p>
+        </div>
+    </div>
+
+    <!-- Coluna lateral: Calculadora -->
+    <div class="sidebar">
+        <div class="calculadora card">
+            <h2>💧 Calculadora de Consumo de Água</h2>
+            <p>Estime o consumo anual de água da sua produção agrícola.</p>
+            
+            <label for="cultura">Tipo de Cultura:</label>
+            <select id="cultura">
+                <option value="soja">Soja</option>
+                <option value="milho">Milho</option>
+                <option value="arroz">Arroz</option>
+                <option value="trigo">Trigo</option>
+            </select>
+
+            <label for="area">Área plantada (hectares):</label>
+            <input type="number" id="area" placeholder="Ex: 10">
+
+            <button onclick="calcularAgua()">Calcular Consumo de Água</button>
+
+            <div class="resultado" id="resultadoAgua"></div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    🌿 Agro Sustentável 2026 | Produção responsável para as próximas gerações
+</footer>
+
+<!-- Áudio -->
+<audio id="somVaca">
+    <source src="https://www.soundjay.com/animals/cow-moo1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Função para tocar o som da vaca
+function tocarMugido() {
+    const audio = document.getElementById("somVaca");
+    audio.currentTime = 0;
+    audio.play();
+}
+
+// Função da calculadora de água
+function calcularAgua() {
+    const cultura = document.getElementById("cultura").value;
+    const area = parseFloat(document.getElementById("area").value);
+
+    if (isNaN(area) || area <= 0) {
+        document.getElementById("resultadoAgua").innerText = "Por favor, insira uma área válida.";
+        return;
+    }
+
+    // Consumo médio anual de água por hectare (em metros cúbicos) para cada cultura
+    const consumoPorHectare = {
+        soja: 5000,
+        milho: 6000,
+        arroz: 12000,
+        trigo: 4500
+    };
+
+    const consumoTotal = consumoPorHectare[cultura] * area;
+
+    document.getElementById("resultadoAgua").innerText = `🌊 O consumo estimado de água para ${area} hectare(s) de ${cultura} é de aproximadamente ${consumoTotal.toLocaleString()} m³/ano.`;
+}
+</script>
+
+</body>
+</html>
